@@ -74,6 +74,12 @@ function Booking() {
     e.preventDefault();
     setError("");
 
+    // Phone number must contain exactly 10 digits
+    if (!/^[0-9]{10}$/.test(form.phone)) {
+      setError("Phone number must contain exactly 10 digits.");
+      return;
+    }
+
     if (!vehicleId || !vehicle) {
       setError("Please select a valid vehicle.");
       return;
@@ -218,9 +224,23 @@ function Booking() {
           <input
             type="tel"
             name="phone"
-            placeholder="Enter your phone number"
+            placeholder="Enter exactly 10 digits"
             value={form.phone}
-            onChange={handleChange}
+            onChange={(e) => {
+              const digits = e.target.value
+                .replace(/[^0-9]/g, "")
+                .slice(0, 10);
+
+              setForm((previousForm) => ({
+                ...previousForm,
+                phone: digits,
+              }));
+            }}
+            inputMode="numeric"
+            pattern="[0-9]{10}"
+            minLength={10}
+            maxLength={10}
+            title="Phone number must contain exactly 10 digits"
             required
           />
 
